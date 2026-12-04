@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       provider: 'discord',
       options: {
         scopes: 'identify',
-        redirectTo: `${window.location.origin}/blog/`,
+        redirectTo: `${window.location.origin}/`,
       },
     });
     if (error) showLoginError('Discord 로그인을 시작하지 못했습니다');
