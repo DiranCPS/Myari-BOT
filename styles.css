@@ -196,9 +196,9 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (max-width: 760px) {
   .section-wrap, .site-header { width: min(100% - 36px, 560px); }
-  .site-header { height: 64px; }
-  .desktop-nav { gap: 17px; margin-right: 19px; }
-  .desktop-nav a { font-size: 10px; }
+  .site-header { display: grid; height: auto; min-height: 64px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 8px; }
+  .desktop-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: clamp(8px, 2vw, 17px); margin: 0; }
+  .desktop-nav a { font-size: 10px; white-space: nowrap; }
   .header-actions { gap: 10px; }
   .login-trigger { font-size: 10px; }
   .button-small { min-height: 33px; padding-inline: 10px; font-size: 10px; }
@@ -223,7 +223,7 @@ h1, h2, h3, p { margin-top: 0; }
   .section-wrap, .site-header { width: calc(100% - 32px); }
   .brand { gap: 7px; font-size: 12px; }
   .brand-mark { width: 28px; height: 28px; }
-  .desktop-nav { gap: 11px; margin-right: 10px; }
+  .desktop-nav { gap: clamp(6px, 1.8vw, 11px); }
   .desktop-nav a { font-size: 9px; }
   .login-trigger { display: none; }
   .header-actions { gap: 0; }
