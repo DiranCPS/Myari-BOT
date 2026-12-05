@@ -35,16 +35,17 @@ svg { width: 18px; height: 18px; stroke-width: 1.8; }
 .brand b { margin-left: 2px; color: var(--quiet); font: 700 9px "DM Sans", sans-serif; letter-spacing: .12em; }
 .desktop-nav, .header-actions { display: flex; align-items: center; }
 .desktop-nav { gap: 32px; margin-left: auto; margin-right: 38px; }
-.desktop-nav a, .login-trigger { color: #c0c1c9; font-size: 12px; font-weight: 600; transition: color .18s ease; }
-.desktop-nav a:hover, .login-trigger:hover, .site-footer>a:last-child:hover { color: var(--accent-bright); }
+.desktop-nav a { color: #c0c1c9; font-size: 12px; font-weight: 600; transition: color .18s ease; }
+.desktop-nav a:hover, .site-footer>a:last-child:hover { color: var(--accent-bright); }
 .header-actions { gap: 18px; }
-.login-trigger { padding: 8px 0; border: 0; background: transparent; cursor: pointer; }
 .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
 .button:hover { transform: translateY(-1px); }
 .button svg { width: 15px; height: 15px; }
 .button-small { min-height: 36px; padding: 0 14px; }
 .button-outline { border-color: #383a44; background: transparent; color: var(--text); }
 .button-outline:hover { border-color: #61647a; background: #1d1f26; }
+.button-donate { border-color: #394a3e; background: #1d2922; color: #a7e2bb; }
+.button-donate:hover { border-color: #54725f; background: #25372b; }
 .button-primary { padding: 0 19px; background: var(--accent); color: #111216; }
 .button-primary:hover { background: var(--accent-bright); }
 
@@ -138,18 +139,6 @@ h1, h2, h3, p { margin-top: 0; }
 .setup h2 { font-size: clamp(27px, 3vw, 36px); }
 .setup>div>p:last-child { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
 .setup>.button { flex: 0 0 auto; }
-.developer-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.developer-panel[hidden] { display: none; }
-.developer-panel .eyebrow { margin-bottom: 10px; }
-.developer-panel h2 { margin-bottom: 7px; font-size: 22px; letter-spacing: -.04em; }
-.developer-panel>div>p:last-child { margin: 0; color: var(--muted); font-size: 11px; }
-.developer-tools { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 10px; }
-.developer-tools span { display: flex; align-items: center; gap: 6px; }
-.developer-tools svg { width: 14px; }
-.developer-tools strong { padding: 7px 9px; border-radius: 4px; background: rgba(131,210,168,.12); color: var(--green); font-size: 9px; }
-.developer-tools button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; }
-.developer-tools button:hover { color: var(--text); }
-
 .site-footer { display: flex; min-height: 105px; align-items: center; justify-content: space-between; gap: 20px; margin-top: 75px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 10px; }
 .site-footer .brand { color: var(--text); }
 .footer-links { display: flex; align-items: center; gap: 18px; }
@@ -171,36 +160,12 @@ h1, h2, h3, p { margin-top: 0; }
 .policy-content ul { display: grid; gap: 7px; padding-left: 20px; }
 .policy-content a { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 3px; }
 
-.modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(4,5,8,.74); backdrop-filter: blur(8px); }
-.modal-backdrop[hidden] { display: none; }
-.login-modal { position: relative; width: min(100%, 390px); padding: 32px; border: 1px solid #393c47; border-radius: 11px; background: #191b21; box-shadow: 0 25px 90px rgba(0,0,0,.55); }
-.modal-close { position: absolute; top: 15px; right: 15px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
-.modal-close:hover { background: #262831; color: var(--text); }
-.modal-close svg { width: 16px; }
-.login-symbol { display: grid; width: 39px; height: 39px; place-items: center; margin-bottom: 23px; border: 1px solid #45495a; border-radius: 9px; background: #252834; color: var(--accent-bright); }
-.login-symbol svg { width: 18px; }
-.login-modal .eyebrow { margin-bottom: 10px; }
-.login-modal h2 { margin-bottom: 9px; font-size: 27px; letter-spacing: -.05em; }
-.login-description { margin-bottom: 24px; color: var(--muted); font-size: 11px; }
-.login-modal label { display: block; margin-bottom: 8px; color: #d9dae0; font-size: 11px; font-weight: 600; }
-.password-field { display: flex; overflow: hidden; border: 1px solid #393c46; border-radius: 6px; background: #121318; }
-.password-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,157,255,.12); }
-.password-field input { width: 100%; min-width: 0; padding: 12px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 12px; }
-.password-field input::placeholder { color: #656873; }
-.password-field button { display: grid; flex: 0 0 42px; place-items: center; border: 0; background: transparent; color: var(--quiet); cursor: pointer; }
-.password-field button:hover { color: var(--text); }
-.password-field button svg { width: 16px; }
-.login-submit { width: 100%; margin-top: 8px; }
-.login-submit:disabled { opacity: .65; cursor: wait; }
-.login-error { min-height: 16px; margin: 8px 0 2px; color: #ff938e; font-size: 10px; line-height: 1.5; }
-
 @media (max-width: 760px) {
   .section-wrap, .site-header { width: min(100% - 36px, 560px); }
   .site-header { display: grid; height: auto; min-height: 64px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 8px; }
   .desktop-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: clamp(8px, 2vw, 17px); margin: 0; }
   .desktop-nav a { font-size: 10px; white-space: nowrap; }
   .header-actions { gap: 10px; }
-  .login-trigger { font-size: 10px; }
   .button-small { min-height: 33px; padding-inline: 10px; font-size: 10px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 34px; padding-top: 78px; padding-bottom: 58px; }
   .hero h1 { font-size: clamp(41px, 9vw, 60px); }
@@ -215,7 +180,6 @@ h1, h2, h3, p { margin-top: 0; }
   .command-description { font-size: 10px; }
   .command-tag { font-size: 7px; }
   .setup { min-height: 220px; padding: 27px; }
-  .developer-panel { align-items: flex-start; flex-direction: column; }
   .site-footer { margin-top: 55px; }
   .footer-links { gap: 14px; }
 }
@@ -225,8 +189,8 @@ h1, h2, h3, p { margin-top: 0; }
   .brand-mark { width: 28px; height: 28px; }
   .desktop-nav { gap: clamp(6px, 1.8vw, 11px); }
   .desktop-nav a { font-size: 9px; }
-  .login-trigger { display: none; }
-  .header-actions { gap: 0; }
+  .header-actions { gap: 7px; }
+  .button-small { padding-inline: 8px; font-size: 9px; }
   .hero { padding-top: 63px; }
   .hero h1 { font-size: 39px; }
   .hero-text { font-size: 13px; }
